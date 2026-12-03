@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offerte del Giorno - Trattoria Caprese</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7fb;
+      color: #102542;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #102542; font-size: 24px; margin-bottom: 5px; }
+    p.sub { color: #556; font-size: 15px; margin-top: 0; margin-bottom: 25px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .box {
+      background: #102542;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(16, 37, 66, 0.15);
+      transition: transform 0.2s, background 0.3s;
+    }
+    .box:active { transform: scale(0.98); }
+    .box.open {
+      background: #ffffff;
+      color: #102542;
+      border: 2px solid #f5c518;
+      cursor: default;
+    }
+    .day-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f5c518;
+      font-weight: bold;
+    }
+    .box.open .day-label { color: #102542; }
+    .closed-text { font-size: 19px; font-weight: bold; margin-top: 8px; }
+    .offer-content { display: none; margin-top: 10px; }
+    .box.open .closed-text { display: none; }
+    .box.open .offer-content { display: block; }
+    .price {
+      display: inline-block;
+      background: #f5c518;
+      color: #102542;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-top: 10px;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Trattoria Caprese</h1>
+  <p class="sub">Tocca la casella di oggi e scopri la sorpresa!</p>
+
+  <div class="grid">
+    <!-- CASELLA GIORNO 1 -->
+    <div class="box" onclick="this.classList.add('open')">
+      <div class="day-label">Giorno 1</div>
+      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
+      <div class="offer-content">
+        <h3>Panino Caprese Special</h3>
+        <p>Burger fatto in casa, provola affumicata, melanzane a funghetto e patatine.</p>
+        <span class="price">€ 9,50</span>
+      </div>
+    </div>
+
+    <!-- CASELLA GIORNO 2 -->
+    <div class="box" onclick="this.classList.add('open')">
+      <div class="day-label">Giorno 2</div>
+      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
+      <div class="offer-content">
+        <h3>Box Sfizi & Nuggets</h3>
+        <p>6 Nuggets croccanti + crocchè artigianali in omaggio ordinando un menù.</p>
+        <span class="price">OMAGGIO</span>
+      </div>
+    </div>
+
+    <!-- CASELLA GIORNO 3 -->
+    <div class="box" onclick="this.classList.add('open')">
+      <div class="day-label">Giorno 3</div>
+      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
+      <div class="offer-content">
+        <h3>Menù Fisso Completo</h3>
+        <p>Primo, secondo con contorno, acqua e caffè inclusi.</p>
+        <span class="price">€ 12,00</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
