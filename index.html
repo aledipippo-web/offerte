@@ -1,106 +1,357 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Offerte del Giorno - Trattoria Caprese</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Smash — Calendario Offerte (7 - 21 Dicembre)</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f7fb;
-      color: #102542;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
+    :root {
+      --bg: #0d0e12;
+      --surface: #171921;
+      --cheddar: #ffb800;
+      --cheddar-soft: rgba(255, 184, 0, 0.14);
+      --smash-red: #ff3b30;
+      --text: #f7f8fa;
+      --muted: #a4aab8;
+      --border: rgba(255, 255, 255, 0.09);
+      --locked: #12141a;
     }
-    h1 { color: #102542; font-size: 24px; margin-bottom: 5px; }
-    p.sub { color: #556; font-size: 15px; margin-top: 0; margin-bottom: 25px; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-      max-width: 420px;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 184, 0, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 59, 48, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 540px;
       margin: 0 auto;
     }
-    .box {
-      background: #102542;
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 22px;
-      cursor: pointer;
-      box-shadow: 0 6px 15px rgba(16, 37, 66, 0.15);
-      transition: transform 0.2s, background 0.3s;
+
+    .hero {
+      text-align: center;
+      padding: 18px 14px 22px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(23, 25, 33, 0.95), rgba(15, 17, 23, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
     }
-    .box:active { transform: scale(0.98); }
-    .box.open {
-      background: #ffffff;
-      color: #102542;
-      border: 2px solid #f5c518;
-      cursor: default;
-    }
-    .day-label {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #f5c518;
-      font-weight: bold;
-    }
-    .box.open .day-label { color: #102542; }
-    .closed-text { font-size: 19px; font-weight: bold; margin-top: 8px; }
-    .offer-content { display: none; margin-top: 10px; }
-    .box.open .closed-text { display: none; }
-    .box.open .offer-content { display: block; }
-    .price {
+
+    .badge {
       display: inline-block;
-      background: #f5c518;
-      color: #102542;
-      font-weight: bold;
-      padding: 6px 14px;
-      border-radius: 20px;
-      margin-top: 10px;
-      font-size: 17px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #0d0e12;
+      background: var(--cheddar);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: var(--cheddar);
+    }
+
+    .city {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--smash-red);
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      margin: 0 auto;
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--cheddar-soft);
+      border: 1px solid rgba(255, 184, 0, 0.28);
+      font-size: 12.5px;
+      color: var(--cheddar);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .tile {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tile.unlocked {
+      cursor: pointer;
+      border-color: rgba(255, 184, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .tile.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: var(--cheddar);
+    }
+
+    .tile.today {
+      background: linear-gradient(165deg, #242118, #171921);
+      border: 2px solid var(--cheddar);
+      box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.15), 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .tile.locked {
+      background: var(--locked);
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .day-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--cheddar);
+      line-height: 1;
+    }
+
+    .tile.locked .day-num {
+      color: #6f7585;
+    }
+
+    .date-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 7px;
+      border-radius: 8px;
+    }
+
+    .today-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--smash-red);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .tile-body {
+      margin: 12px 0 8px;
+    }
+
+    .closed-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .locked-msg {
+      font-size: 12px;
+      color: #7c8294;
+      line-height: 1.3;
+    }
+
+    .reveal {
+      display: none;
+    }
+
+    .tile.open .reveal {
+      display: block;
+    }
+
+    .tile.open .closed-cta {
+      display: none;
+    }
+
+    .promo-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .promo-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .price-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      color: #0d0e12;
+      background: var(--cheddar);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tile-foot {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 7px;
     }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">7 Dic – 21 Dic 2026</div>
+      <h1>Crazy <span>Smash</span></h1>
+      <div class="city">Calendario Offerte</div>
+      <p class="lead">
+        Ogni giorno dal <strong>7 al 21 dicembre</strong> si sblocca una nuova casella. Le caselle dei giorni futuri restano chiuse finché non arriva il loro giorno!
+      </p>
+      <div class="status-bar" id="statusBar">Caricamento calendario...</div>
+    </header>
 
-  <h1>Trattoria Caprese</h1>
-  <p class="sub">Tocca la casella di oggi e scopri la sorpresa!</p>
-
-  <div class="grid">
-    <!-- CASELLA GIORNO 1 -->
-    <div class="box" onclick="this.classList.add('open')">
-      <div class="day-label">Giorno 1</div>
-      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
-      <div class="offer-content">
-        <h3>Panino Caprese Special</h3>
-        <p>Burger fatto in casa, provola affumicata, melanzane a funghetto e patatine.</p>
-        <span class="price">€ 9,50</span>
-      </div>
-    </div>
-
-    <!-- CASELLA GIORNO 2 -->
-    <div class="box" onclick="this.classList.add('open')">
-      <div class="day-label">Giorno 2</div>
-      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
-      <div class="offer-content">
-        <h3>Box Sfizi & Nuggets</h3>
-        <p>6 Nuggets croccanti + crocchè artigianali in omaggio ordinando un menù.</p>
-        <span class="price">OMAGGIO</span>
-      </div>
-    </div>
-
-    <!-- CASELLA GIORNO 3 -->
-    <div class="box" onclick="this.classList.add('open')">
-      <div class="day-label">Giorno 3</div>
-      <div class="closed-text">🎁 Tocca per scoprire l'offerta</div>
-      <div class="offer-content">
-        <h3>Menù Fisso Completo</h3>
-        <p>Primo, secondo con contorno, acqua e caffè inclusi.</p>
-        <span class="price">€ 12,00</span>
-      </div>
-    </div>
+    <main class="grid" id="calendarGrid"></main>
   </div>
 
+  <script>
+    const OFFERS = [
+      { day: 1,  date: "2026-12-07", label: "Lun 7 Dic", title: "Crazy Classic Start", desc: "Il via al calendario con il nostro smash burger iconico.", price: "Promo Giorno" },
+      { day: 2,  date: "2026-12-08", label: "Mar 8 Dic", title: "Loaded Fries Special", desc: "Patate croccanti con colata di cheddar fuso e topping.", price: "Speciale" },
+      { day: 3,  date: "2026-12-09", label: "Mer 9 Dic", title: "Crispy Chicken Drop", desc: "Pollo croccante dorato con salsa signature del giorno.", price: "Promo Giorno" },
+      { day: 4,  date: "2026-12-10", label: "Gio 10 Dic", title: "Bacon Jam Crush", desc: "Doppio smash, cheddar e marmellata di bacon golosa.", price: "Promo Giorno" },
+      { day: 5,  date: "2026-12-11", label: "Ven 11 Dic", title: "Friday Bun + Crunch", desc: "Panino smash + sfizio croccante per iniziare il weekend.", price: "Combo" },
+      { day: 6,  date: "2026-12-12", label: "Sab 12 Dic", title: "Saturday Double Smash", desc: "Doppia crosta, doppio gusto: il sabato è smash puro.", price: "Sabato Hit" },
+      { day: 7,  date: "2026-12-13", label: "Dom 13 Dic", title: "Sweet Finish Day", desc: "Dolce finale (brownie, cheesecake o tiramisù) in promo.", price: "Dolce Promo" },
+      { day: 8,  date: "2026-12-14", label: "Lun 14 Dic", title: "Monday Melt", desc: "Cheddar filante e piastra rovente per ripartire forte.", price: "Promo Giorno" },
+      { day: 9,  date: "2026-12-15", label: "Mar 15 Dic", title: "Nuggets & Pop Corn", desc: "Sfizi da condividere o da aggiungere al tuo ordine.", price: "Sfizio Day" },
+      { day: 10, date: "2026-12-16", label: "Mer 16 Dic", title: "Midweek Smash Combo", desc: "Bun + contorno scelto a prezzo dedicato della giornata.", price: "Combo" },
+      { day: 11, date: "2026-12-17", label: "Gio 17 Dic", title: "Spicy / Glaze Edition", desc: "Crosta caramellata e contrasto deciso per chi osa.", price: "Promo Giorno" },
+      { day: 12, date: "2026-12-18", label: "Ven 18 Dic", title: "Pre-Feste Smash", desc: "L'offerta del venerdì prima del rush natalizio.", price: "Promo Giorno" },
+      { day: 13, date: "2026-12-19", label: "Sab 19 Dic", title: "Big Night Double", desc: "Sabato sera con doppio smash e extra golosi.", price: "Sabato Hit" },
+      { day: 14, date: "2026-12-20", label: "Dom 20 Dic", title: "Sunday Feast Box", desc: "Perfetta per chi vuole esagerare la domenica.", price: "Special Box" },
+      { day: 15, date: "2026-12-21", label: "Lun 21 Dic", title: "Gran Finale Calendario", desc: "Ultima casella del calendario con sorpresa finale!", price: "Gran Finale" }
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function render() {
+      const grid = document.getElementById("calendarGrid");
+      const statusBar = document.getElementById("statusBar");
+      const todayISO = getTodayISO();
+      grid.innerHTML = "";
+
+      if (todayISO < "2026-12-07") {
+        statusBar.textContent = "Il calendario apre lunedì 7 dicembre 2026: le caselle si sbloccheranno giorno per giorno.";
+      } else {
+        const current = OFFERS.find(o => o.date === todayISO);
+        statusBar.textContent = current
+          ? `Oggi è ${current.label}: tocca la casella #${String(current.day).padStart(2, "0")} per scoprire l'offerta!`
+          : "Tocca le caselle sbloccate per scoprire le offerte disponibili.";
+      }
+
+      OFFERS.forEach(item => {
+        const isToday = item.date === todayISO;
+        // Si sbloccano SOLO il giorno di oggi e i giorni già passati
+        const isUnlocked = item.date <= todayISO;
+
+        const card = document.createElement("div");
+        card.className = "tile " + (isUnlocked ? "unlocked" : "locked") + (isToday ? " today" : "");
+
+        card.innerHTML = `
+          <div>
+            <div class="tile-top">
+              <span class="day-num">#${String(item.day).padStart(2, "0")}</span>
+              ${isToday ? `<span class="today-pill">Oggi</span>` : `<span class="date-tag">${item.label}</span>`}
+            </div>
+            <div class="tile-body">
+              ${
+                isUnlocked
+                  ? `
+                    <div class="closed-cta">🎁 Tocca per aprire</div>
+                    <div class="reveal">
+                      <p class="promo-title">${item.title}</p>
+                      <p class="promo-desc">${item.desc}</p>
+                      <span class="price-tag">${item.price}</span>
+                    </div>
+                  `
+                  : `
+                    <div class="locked-msg">🔒 Si apre il <strong>${item.label}</strong></div>
+                  `
+              }
+            </div>
+          </div>
+          <div class="tile-foot">${isUnlocked ? "Crazy Smash" : "Bloccata fino al giorno"}</div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => {
+            card.classList.toggle("open");
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
 </body>
 </html>
