@@ -7,17 +7,17 @@
   <style>
     :root {
       --bg-top: #9e1916;
-      --bg-mid: #74100e;
-      --bg-bottom: #3e0605;
+      --bg-mid: #730f0d;
+      --bg-bottom: #3b0504;
       --card: #fffaf0;
-      --card-locked: #5c0c0a;
+      --card-locked: #590b09;
       --red: #b81d19;
-      --red-dark: #87120f;
+      --red-dark: #84110e;
       --gold: #f5d388;
       --gold-strong: #ffca4b;
       --green: #1b6b3a;
       --ink: #221212;
-      --muted: #6b504e;
+      --muted: #694e4c;
     }
 
     * { box-sizing: border-box; }
@@ -28,23 +28,22 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 202, 75, 0.22), transparent 45%),
-        radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.08), transparent 30%),
+        radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.08), transparent 32%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       color: #ffffff;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Effetto neve delicato natalizio */
     .snow {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.45), transparent),
-        radial-gradient(2px 2px at 140px 90px, rgba(255,255,255,0.35), transparent),
-        radial-gradient(3px 3px at 260px 160px, rgba(255,255,255,0.28), transparent),
-        radial-gradient(2px 2px at 340px 60px, rgba(255,255,255,0.4), transparent);
+        radial-gradient(2px 2px at 24px 36px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 140px 95px, rgba(255,255,255,0.35), transparent),
+        radial-gradient(3px 3px at 265px 165px, rgba(255,255,255,0.28), transparent),
+        radial-gradient(2px 2px at 345px 62px, rgba(255,255,255,0.4), transparent);
       background-size: 380px 240px;
       animation: snowfall 16s linear infinite;
       z-index: 0;
@@ -62,22 +61,14 @@
       margin: 0 auto;
     }
 
-    /* HERO HEADER */
     .hero {
       text-align: center;
       padding: 22px 16px 20px;
       border-radius: 26px;
-      background: linear-gradient(165deg, rgba(255, 250, 240, 0.12), rgba(62, 6, 5, 0.45));
+      background: linear-gradient(165deg, rgba(255, 250, 240, 0.12), rgba(59, 5, 4, 0.48));
       border: 1.5px solid rgba(245, 211, 136, 0.55);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(6px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.44);
       margin-bottom: 22px;
-    }
-
-    .logo-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 12px;
     }
 
     .logo-img {
@@ -86,9 +77,9 @@
       height: auto;
       border-radius: 22px;
       display: block;
-      margin: 0 auto;
+      margin: 0 auto 12px;
       border: 2px solid rgba(245, 211, 136, 0.65);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     }
 
     .festive-tag {
@@ -102,7 +93,6 @@
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     h1 {
@@ -144,7 +134,6 @@
       color: var(--gold);
     }
 
-    /* GRIGLIA CASELLE */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -160,8 +149,8 @@
 
     .tile {
       border-radius: 20px;
-      padding: 13px 11px;
-      min-height: 196px;
+      padding: 14px 12px;
+      min-height: 162px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -202,7 +191,7 @@
     }
 
     .day-num {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--red);
       line-height: 1;
@@ -237,13 +226,9 @@
       border-radius: 999px;
     }
 
-    .tile-body {
-      margin: 10px 0 8px;
-    }
-
-    .closed-cta {
+    .tile-center {
       text-align: center;
-      padding: 12px 4px;
+      padding: 8px 2px;
     }
 
     .gift-icon {
@@ -252,10 +237,18 @@
       margin-bottom: 5px;
     }
 
-    .closed-text {
+    .tile-cta {
       font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tile-preview-name {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red-dark);
       line-height: 1.25;
     }
 
@@ -264,111 +257,6 @@
       color: #fff3dc;
       line-height: 1.4;
       padding: 8px 0;
-    }
-
-    .reveal {
-      display: none;
-      animation: popIn 0.22s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .tile.open .reveal {
-      display: block;
-    }
-
-    .tile.open .closed-cta {
-      display: none;
-    }
-
-    /* BOX COMBO STILE FAST FOOD (Prodotto 1 + Prodotto 2) */
-    .combo-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #fff1da;
-      border: 1px solid rgba(184, 29, 25, 0.18);
-      border-radius: 12px;
-      padding: 7px 6px;
-      margin-bottom: 7px;
-      text-align: center;
-    }
-
-    .combo-item {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .combo-emoji {
-      font-size: 22px;
-      display: block;
-      line-height: 1.1;
-    }
-
-    .combo-label {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 2px;
-      line-height: 1.15;
-    }
-
-    .combo-plus {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--red);
-      background: #ffffff;
-      width: 22px;
-      height: 22px;
-      line-height: 21px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-    }
-
-    .promo-title {
-      font-size: 12.8px;
-      font-weight: 900;
-      color: var(--red-dark);
-      margin: 0 0 3px;
-      line-height: 1.22;
-    }
-
-    .promo-desc {
-      font-size: 10.8px;
-      color: var(--muted);
-      margin: 0 0 8px;
-      line-height: 1.3;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .old-price {
-      font-size: 11px;
-      font-weight: 700;
-      color: #8c7270;
-      text-decoration: line-through;
-    }
-
-    .price-tag {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #ffffff;
-      background: linear-gradient(90deg, var(--red), var(--red-dark));
-      padding: 3px 10px;
-      border-radius: 999px;
-      box-shadow: 0 3px 8px rgba(184, 29, 25, 0.28);
     }
 
     .tile-foot {
@@ -383,19 +271,218 @@
       border-top-color: rgba(255, 255, 255, 0.12);
       color: var(--gold);
     }
+
+    /* SCHEDA / PAGINA OFFERTA AL CLICK */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 3, 2, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .offer-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 26px;
+      border: 2.5px solid var(--gold-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      animation: sheetUp 0.22s ease;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(18px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .sheet-top {
+      background: linear-gradient(90deg, var(--red), var(--red-dark));
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-day {
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-strong);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .sheet-body {
+      padding: 18px;
+    }
+
+    .combo-showcase {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: #fff2da;
+      border: 1.5px solid rgba(184, 29, 25, 0.18);
+      border-radius: 20px;
+      padding: 14px 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .showcase-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .showcase-img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 7px;
+      background: #fffaf0;
+    }
+
+    .showcase-fallback {
+      font-size: 42px;
+      line-height: 112px;
+      height: 112px;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .showcase-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .plus-badge {
+      width: 34px;
+      height: 34px;
+      line-height: 33px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--gold-strong);
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(184, 29, 25, 0.3);
+    }
+
+    .sheet-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--red-dark);
+      line-height: 1.18;
+    }
+
+    .sheet-desc {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff2da;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sheet-old {
+      font-size: 14px;
+      font-weight: 700;
+      color: #8c7270;
+      text-decoration: line-through;
+    }
+
+    .sheet-now {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .sheet-note {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--green);
+      text-align: right;
+    }
+
+    .sheet-cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(90deg, var(--red), var(--red-dark));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(184, 29, 25, 0.3);
+    }
   </style>
 </head>
 <body>
   <div class="snow"></div>
   <div class="wrap">
     <header class="hero">
-      <div class="logo-wrap">
-        <img src="logo.jpg" alt="Crazy Smash — pazzi per il burger" class="logo-img" onerror="this.style.display='none'" />
-      </div>
+      <img src="logo.jpg.png" alt="Crazy Smash — pazzi per il burger" class="logo-img" onerror="this.style.display='none'" />
       <div class="festive-tag">🎄 Speciale Feste • 7 – 21 Dicembre</div>
       <h1>CRAZY SMASH</h1>
       <p class="lead">
-        Ogni giorno dal <strong>7 al 21 dicembre</strong> si sblocca una promo esclusiva al tavolo. Tocca la casella del giorno e mostrala in cassa!
+        Ogni giorno dal <strong>7 al 21 dicembre</strong> si apre un'offerta dedicata. Tocca una casella per aprire la scheda completa!
       </p>
       <div class="status-bar" id="statusBar">Caricamento calendario...</div>
       <div class="hero-motto">🍔 Pazzi per il burger 🍔</div>
@@ -404,132 +491,168 @@
     <main class="grid" id="calendarGrid"></main>
   </div>
 
+  <!-- PAGINA / SCHEDA DETTAGLIO OFFERTA -->
+  <div class="modal-backdrop" id="offerModal" onclick="closeModalOnBackdrop(event)">
+    <div class="offer-sheet">
+      <div class="sheet-top">
+        <span class="sheet-day" id="sheetDayLabel">Giorno #01</span>
+        <button class="close-btn" onclick="closeOfferModal()">✕ Chiudi</button>
+      </div>
+      <div class="sheet-body">
+        <div class="combo-showcase">
+          <div class="showcase-card">
+            <img id="sheetImg1" src="" alt="" class="showcase-img" />
+            <span id="sheetEmoji1" class="showcase-fallback" style="display:none;">🍔</span>
+            <div class="showcase-label" id="sheetLabel1">Prodotto 1</div>
+          </div>
+          <div class="plus-badge">+</div>
+          <div class="showcase-card">
+            <img id="sheetImg2" src="" alt="" class="showcase-img" />
+            <span id="sheetEmoji2" class="showcase-fallback" style="display:none;">🥤</span>
+            <div class="showcase-label" id="sheetLabel2">Prodotto 2</div>
+          </div>
+        </div>
+
+        <h2 class="sheet-title" id="sheetTitle">Titolo Offerta</h2>
+        <p class="sheet-desc" id="sheetDesc">Descrizione offerta</p>
+
+        <div class="price-box">
+          <div class="price-left">
+            <span class="sheet-old" id="sheetOldPrice">10,00 €</span>
+            <span class="sheet-now" id="sheetPrice">8,00 €</span>
+          </div>
+          <div class="sheet-note">Valida al tavolo<br>e in cassa</div>
+        </div>
+
+        <button class="sheet-cta-btn" onclick="closeOfferModal()">Torna al Calendario</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // =========================================================================
-    // TRUE  = Tutte le caselle già sbloccate (PERFETTO PER LA PRESENTAZIONE DI DOMANI)
+    // TRUE  = Tutte le caselle sbloccate per la presentazione
     // FALSE = Sblocco automatico giorno per giorno dal 7 al 21 dicembre 2026
-    // =========================================================================
     const PREVIEW_MODE = true;
 
     const OFFERS = [
       {
         day: 1, date: "2026-12-07", label: "Lun 7 Dic",
-        item1Emoji: "🍔", item1Name: "Classic Smash M",
-        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic M",
+        img2: "cocacola.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Menù Start delle Feste",
-        desc: "Smash burger, bacon, cheddar, salsa 1955 + bibita lattina a scelta.",
+        desc: "Smash burger, bacon, cheddar e salsa 1955 + bibita in lattina da 33cl a scelta.",
         oldPrice: "10,00 €", price: "8,00 €"
       },
       {
         day: 2, date: "2026-12-08", label: "Mar 8 Dic",
-        item1Emoji: "🍟", item1Name: "Patate Pulled Pork",
-        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        img1: "pulled-pork.webp", emoji1: "🍟", name1: "Patate Pulled Pork",
+        img2: "cocacola.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Speciale Immacolata",
-        desc: "Patate con pulled pork, cheddar, mayo Crazy Smash + lattina 33cl.",
+        desc: "Patate con pulled pork, cheddar e mayo Crazy Smash + bibita 33cl a scelta.",
         oldPrice: "9,50 €", price: "7,50 €"
       },
       {
         day: 3, date: "2026-12-09", label: "Mer 9 Dic",
-        item1Emoji: "🍗", item1Name: "Stripes di Pollo",
-        item2Emoji: "🍟", item2Name: "Patate Stick M",
+        img1: "stripes.webp", emoji1: "🍗", name1: "Stripes di Pollo",
+        img2: "stick.webp", emoji2: "🍟", name2: "Patate Stick M",
         title: "Combo Crispy & Stick",
-        desc: "Stripes di pollo croccante con salsa Japan America + patate stick M.",
+        desc: "Stripes di pollo croccante con salsa Japan America + patatine stick formato M.",
         oldPrice: "13,00 €", price: "9,90 €"
       },
       {
         day: 4, date: "2026-12-10", label: "Gio 10 Dic",
-        item1Emoji: "🍔", item1Name: "Crazy Bacon Jam",
-        item2Emoji: "🍠", item2Name: "Patate Dolci M",
+        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
+        img2: "stick.webp", emoji2: "🍠", name2: "Patate Dolci M",
         title: "Bacon Jam Crunch Box",
-        desc: "Doppio smash, marmellata di bacon, cheddar, edamer + patate dolci M.",
+        desc: "Doppio smash, marmellata di bacon, cheddar, edamer e salsa Crazy Smash + patate dolci M.",
         oldPrice: "15,00 €", price: "11,90 €"
       },
       {
         day: 5, date: "2026-12-11", label: "Ven 11 Dic",
-        item1Emoji: "🍔", item1Name: "Classic Smash L",
-        item2Emoji: "🍺", item2Name: "Heineken",
+        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic L",
+        img2: "heineken.webp", emoji2: "🍺", name2: "Heineken",
         title: "Friday Burger & Beer",
-        desc: "Double smash burger, bacon, cheddar, salsa 1955 + birra Heineken.",
+        desc: "Double smash burger, bacon, cheddar e salsa 1955 + birra Heineken.",
         oldPrice: "12,50 €", price: "9,90 €"
       },
       {
         day: 6, date: "2026-12-12", label: "Sab 12 Dic",
-        item1Emoji: "🍔", item1Name: "Candy Bacon 1995",
-        item2Emoji: "🍿", item2Name: "Pop Corn Pollo",
+        img1: "candy-bacon.webp", emoji1: "🍔", name1: "Candy Bacon 1995",
+        img2: "popcorn.webp", emoji2: "🍿", name2: "Pop Corn di Pollo",
         title: "Sabato Night Smash",
-        desc: "Doppio smash con bacon candy + pop corn di pollo croccanti.",
+        desc: "Doppio smash con iceberg, pomodoro, cheddar, bacon candy e salsa 1955 + pop corn di pollo.",
         oldPrice: "16,50 €", price: "12,90 €"
       },
       {
         day: 7, date: "2026-12-13", label: "Dom 13 Dic",
-        item1Emoji: "🍰", item1Name: "Cheesecake / Tiramisù",
-        item2Emoji: "🍫", item2Name: "o Brownie",
+        img1: "cheesecake.webp", emoji1: "🍰", name1: "Cheesecake Frutti Bosco",
+        img2: "brownie.webp", emoji2: "🍫", name2: "o Tiramisù / Brownie",
         title: "Dolce delle Feste Promo",
-        desc: "Cheesecake frutti di bosco, Tiramisù o Brownie caramello salato.",
+        desc: "Un dolce a scelta tra Cheesecake ai frutti di bosco, Tiramisù o Brownie al caramello salato.",
         oldPrice: "6,00 €", price: "4,00 €"
       },
       {
         day: 8, date: "2026-12-14", label: "Lun 14 Dic",
-        item1Emoji: "🐔", item1Name: "Crazy Chicken",
-        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        img1: "crazy-chicken.webp", emoji1: "🐔", name1: "Crazy Chicken",
+        img2: "sprite.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Crispy Chicken Combo",
-        desc: "Petto di pollo CBT ai cereali, mayo lime e pepe rosa + bibita 33cl.",
+        desc: "Petto di pollo CBT panato ai cereali, mayo lime e pepe rosa, insalatina e pomodoro sott'olio + bibita.",
         oldPrice: "13,00 €", price: "9,90 €"
       },
       {
         day: 9, date: "2026-12-15", label: "Mar 15 Dic",
-        item1Emoji: "🍿", item1Name: "Pop Corn di Pollo",
-        item2Emoji: "🍠", item2Name: "Patate Dolci M",
+        img1: "popcorn.webp", emoji1: "🍿", name1: "Pop Corn di Pollo",
+        img2: "stick.webp", emoji2: "🍠", name2: "Patate Dolci M",
         title: "Box Sfizi Croccanti",
-        desc: "Pop corn di pollo dorati + patate dolci M da gustare o condividere.",
+        desc: "Pop corn di pollo dorati + patate dolci formato M da gustare o condividere.",
         oldPrice: "10,50 €", price: "7,90 €"
       },
       {
         day: 10, date: "2026-12-16", label: "Mer 16 Dic",
-        item1Emoji: "🍔", item1Name: "Classic Smash M",
-        item2Emoji: "🍟", item2Name: "Patate Stick M",
+        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic M",
+        img2: "stick.webp", emoji2: "🍟", name2: "Patate Stick M",
         title: "Midweek Smash Menù",
-        desc: "Smash burger, bacon, cheddar, salsa 1955 + patatine stick M.",
+        desc: "Smash burger, bacon, cheddar e salsa 1955 + patatine stick formato M.",
         oldPrice: "10,50 €", price: "8,50 €"
       },
       {
         day: 11, date: "2026-12-17", label: "Gio 17 Dic",
-        item1Emoji: "🍔", item1Name: "Crazy Bacon Jam",
-        item2Emoji: "🍺", item2Name: "Tennent's",
+        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
+        img2: "tennents.webp", emoji2: "🍺", name2: "Tennent's",
         title: "Strong Smash Night",
-        desc: "Doppio smash con marmellata di bacon + birra Tennent's ghiacciata.",
+        desc: "Doppio smash, marmellata di bacon, cheddar, edamer e salsa Crazy Smash + birra Tennent's.",
         oldPrice: "14,50 €", price: "11,50 €"
       },
       {
         day: 12, date: "2026-12-18", label: "Ven 18 Dic",
-        item1Emoji: "🍔", item1Name: "Classic Smash XL",
-        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic XL",
+        img2: "cocacola-zero.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Triple Smash Challenge",
-        desc: "Triple smash burger, bacon, cheddar, salsa 1955 + bibita 33cl.",
+        desc: "Triple smash burger, bacon, cheddar e salsa 1955 + bibita 33cl a scelta.",
         oldPrice: "14,50 €", price: "11,50 €"
       },
       {
         day: 13, date: "2026-12-19", label: "Sab 19 Dic",
-        item1Emoji: "🍔🍔", item1Name: "2x Classic Smash L",
-        item2Emoji: "🥤🥤", item2Name: "2x Bibite 33cl",
+        img1: "classic-l.webp", emoji1: "🍔", name1: "2x American Classic L",
+        img2: "cocacola.webp", emoji2: "🥤", name2: "2x Bibite 33cl",
         title: "Speciale Coppia Feste",
-        desc: "Due Double Smash Classic L + due bibite lattina 33cl a scelta.",
+        desc: "Due Double Smash Classic L + due bibite in lattina da 33cl a scelta.",
         oldPrice: "24,00 €", price: "18,90 €"
       },
       {
         day: 14, date: "2026-12-20", label: "Dom 20 Dic",
-        item1Emoji: "🍔", item1Name: "Bun a Scelta",
-        item2Emoji: "🍰", item2Name: "Dolce a Scelta",
+        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Bun a Scelta",
+        img2: "tiramisu.webp", emoji2: "🍰", name2: "Dolce a Scelta",
         title: "Menù Goloso Domenica",
-        desc: "1 Bun (Bacon Jam, Candy Bacon o Chicken) + 1 dolce del giorno.",
+        desc: "Un Bun a scelta (Bacon Jam, Candy Bacon o Crazy Chicken) + un dolce a scelta.",
         oldPrice: "16,00 €", price: "12,90 €"
       },
       {
         day: 15, date: "2026-12-21", label: "Lun 21 Dic",
-        item1Emoji: "🍔", item1Name: "Classic XL + Pulled",
-        item2Emoji: "🍫", item2Name: "Brownie Salato",
+        img1: "pulled-pork.webp", emoji1: "🍔", name1: "Classic XL + Pulled Pork",
+        img2: "brownie.webp", emoji2: "🍫", name2: "Brownie Caramello",
         title: "Gran Finale Natalizio",
-        desc: "Classic Smash XL + Patate Pulled Pork + Brownie al caramello salato.",
+        desc: "American Classic Smash XL + Patate Pulled Pork + Brownie al caramello salato.",
         oldPrice: "24,50 €", price: "18,90 €"
       }
     ];
@@ -542,6 +665,58 @@
       return `${y}-${m}-${d}`;
     }
 
+    function bindImageWithFallback(imgEl, fallbackEl, src, alt) {
+      fallbackEl.style.display = "none";
+      imgEl.style.display = "block";
+      imgEl.alt = alt;
+      imgEl.onload = () => {
+        fallbackEl.style.display = "none";
+        imgEl.style.display = "block";
+      };
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        fallbackEl.style.display = "block";
+      };
+      imgEl.src = src;
+    }
+
+    function openOfferModal(item) {
+      document.getElementById("sheetDayLabel").textContent = `Casella #${String(item.day).padStart(2, "0")} • ${item.label}`;
+      document.getElementById("sheetLabel1").textContent = item.name1;
+      document.getElementById("sheetLabel2").textContent = item.name2;
+      document.getElementById("sheetEmoji1").textContent = item.emoji1;
+      document.getElementById("sheetEmoji2").textContent = item.emoji2;
+      document.getElementById("sheetTitle").textContent = item.title;
+      document.getElementById("sheetDesc").textContent = item.desc;
+      document.getElementById("sheetOldPrice").textContent = item.oldPrice;
+      document.getElementById("sheetPrice").textContent = item.price;
+
+      bindImageWithFallback(
+        document.getElementById("sheetImg1"),
+        document.getElementById("sheetEmoji1"),
+        item.img1,
+        item.name1
+      );
+      bindImageWithFallback(
+        document.getElementById("sheetImg2"),
+        document.getElementById("sheetEmoji2"),
+        item.img2,
+        item.name2
+      );
+
+      document.getElementById("offerModal").classList.add("open");
+    }
+
+    function closeOfferModal() {
+      document.getElementById("offerModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "offerModal") {
+        closeOfferModal();
+      }
+    }
+
     function render() {
       const grid = document.getElementById("calendarGrid");
       const statusBar = document.getElementById("statusBar");
@@ -549,14 +724,14 @@
       grid.innerHTML = "";
 
       if (PREVIEW_MODE) {
-        statusBar.textContent = "👀 Anteprima presentazione: tocca qualsiasi casella per scoprire le combo!";
+        statusBar.textContent = "👀 Anteprima presentazione: tocca una casella per aprire la scheda dell'offerta!";
       } else if (todayISO < "2026-12-07") {
         statusBar.textContent = "🎄 Il calendario apre lunedì 7 dicembre: ogni giorno si sbloccherà una casella!";
       } else {
         const current = OFFERS.find(o => o.date === todayISO);
         statusBar.textContent = current
-          ? `🎄 Oggi è ${current.label}: tocca la casella #${String(current.day).padStart(2, "0")} per aprire l'offerta!`
-          : "🎄 Tocca le caselle sbloccate per scoprire le offerte disponibili.";
+          ? `🎄 Oggi è ${current.label}: tocca la casella #${String(current.day).padStart(2, "0")} per scoprire l'offerta!`
+          : "🎄 Tocca le caselle sbloccate per aprire le offerte disponibili.";
       }
 
       OFFERS.forEach(item => {
@@ -572,33 +747,13 @@
               <span class="day-num">#${String(item.day).padStart(2, "0")}</span>
               ${isToday ? `<span class="today-pill">Oggi</span>` : `<span class="date-tag">${item.label}</span>`}
             </div>
-            <div class="tile-body">
+            <div class="tile-center">
               ${
                 isUnlocked
                   ? `
-                    <div class="closed-cta">
-                      <span class="gift-icon">🎁</span>
-                      <span class="closed-text">Tocca per aprire la promo</span>
-                    </div>
-                    <div class="reveal">
-                      <div class="combo-visual">
-                        <div class="combo-item">
-                          <span class="combo-emoji">${item.item1Emoji}</span>
-                          <span class="combo-label">${item.item1Name}</span>
-                        </div>
-                        <span class="combo-plus">+</span>
-                        <div class="combo-item">
-                          <span class="combo-emoji">${item.item2Emoji}</span>
-                          <span class="combo-label">${item.item2Name}</span>
-                        </div>
-                      </div>
-                      <p class="promo-title">${item.title}</p>
-                      <p class="promo-desc">${item.desc}</p>
-                      <div class="price-row">
-                        <span class="old-price">${item.oldPrice}</span>
-                        <span class="price-tag">${item.price}</span>
-                      </div>
-                    </div>
+                    <span class="gift-icon">🎁</span>
+                    <div class="tile-cta">Apri offerta</div>
+                    <div class="tile-preview-name">${item.title}</div>
                   `
                   : `
                     <div class="locked-msg">🔒 Si sblocca il<br><strong>${item.label}</strong></div>
@@ -606,13 +761,11 @@
               }
             </div>
           </div>
-          <div class="tile-foot">${isUnlocked ? "Mostra al tavolo / cassa" : "Bloccata fino al giorno"}</div>
+          <div class="tile-foot">${isUnlocked ? "Tocca per vedere le foto" : "Bloccata fino al giorno"}</div>
         `;
 
         if (isUnlocked) {
-          card.addEventListener("click", () => {
-            card.classList.toggle("open");
-          });
+          card.addEventListener("click", () => openOfferModal(item));
         }
 
         grid.appendChild(card);
