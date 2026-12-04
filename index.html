@@ -272,7 +272,6 @@
       color: var(--gold);
     }
 
-    /* SCHEDA / PAGINA OFFERTA AL CLICK */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -371,7 +370,7 @@
 
     .showcase-img {
       width: 100%;
-      height: 112px;
+      height: 118px;
       object-fit: cover;
       border-radius: 12px;
       display: block;
@@ -381,8 +380,8 @@
 
     .showcase-fallback {
       font-size: 42px;
-      line-height: 112px;
-      height: 112px;
+      line-height: 118px;
+      height: 118px;
       display: block;
       margin-bottom: 7px;
     }
@@ -491,7 +490,6 @@
     <main class="grid" id="calendarGrid"></main>
   </div>
 
-  <!-- PAGINA / SCHEDA DETTAGLIO OFFERTA -->
   <div class="modal-backdrop" id="offerModal" onclick="closeModalOnBackdrop(event)">
     <div class="offer-sheet">
       <div class="sheet-top">
@@ -530,127 +528,125 @@
   </div>
 
   <script>
-    // TRUE  = Tutte le caselle sbloccate per la presentazione
-    // FALSE = Sblocco automatico giorno per giorno dal 7 al 21 dicembre 2026
     const PREVIEW_MODE = true;
 
     const OFFERS = [
       {
         day: 1, date: "2026-12-07", label: "Lun 7 Dic",
-        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic M",
-        img2: "cocacola.webp", emoji2: "🥤", name2: "Bibita 33cl",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "American Classic M",
+        img2: "Coca_Cola_Lattina_330_ml_3383709.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Menù Start delle Feste",
         desc: "Smash burger, bacon, cheddar e salsa 1955 + bibita in lattina da 33cl a scelta.",
         oldPrice: "10,00 €", price: "8,00 €"
       },
       {
         day: 2, date: "2026-12-08", label: "Mar 8 Dic",
-        img1: "pulled-pork.webp", emoji1: "🍟", name1: "Patate Pulled Pork",
-        img2: "cocacola.webp", emoji2: "🥤", name2: "Bibita 33cl",
+        img1: "3_4_2468132.webp", emoji1: "🍟", name1: "Patate Pulled Pork",
+        img2: "Coca_Cola_Lattina_330_ml_3383709.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Speciale Immacolata",
         desc: "Patate con pulled pork, cheddar e mayo Crazy Smash + bibita 33cl a scelta.",
         oldPrice: "9,50 €", price: "7,50 €"
       },
       {
         day: 3, date: "2026-12-09", label: "Mer 9 Dic",
-        img1: "stripes.webp", emoji1: "🍗", name1: "Stripes di Pollo",
-        img2: "stick.webp", emoji2: "🍟", name2: "Patate Stick M",
+        img1: "Stripes_di_pollo_1905004.webp", emoji1: "🍗", name1: "Stripes di Pollo",
+        img2: "1_2_2343600 2.webp", emoji2: "🍟", name2: "Patate Stick M",
         title: "Combo Crispy & Stick",
         desc: "Stripes di pollo croccante con salsa Japan America + patatine stick formato M.",
         oldPrice: "13,00 €", price: "9,90 €"
       },
       {
         day: 4, date: "2026-12-10", label: "Gio 10 Dic",
-        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
-        img2: "stick.webp", emoji2: "🍠", name2: "Patate Dolci M",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
+        img2: "1_2_2343600 2.webp", emoji2: "🍠", name2: "Patate Dolci M",
         title: "Bacon Jam Crunch Box",
         desc: "Doppio smash, marmellata di bacon, cheddar, edamer e salsa Crazy Smash + patate dolci M.",
         oldPrice: "15,00 €", price: "11,90 €"
       },
       {
         day: 5, date: "2026-12-11", label: "Ven 11 Dic",
-        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic L",
-        img2: "heineken.webp", emoji2: "🍺", name2: "Heineken",
+        img1: "candy_bacon_1955_2jpg_3022828.webp", emoji1: "🍔", name1: "American Classic L",
+        img2: "Heineken_Original_66_cl_2263847.webp", emoji2: "🍺", name2: "Heineken",
         title: "Friday Burger & Beer",
         desc: "Double smash burger, bacon, cheddar e salsa 1955 + birra Heineken.",
         oldPrice: "12,50 €", price: "9,90 €"
       },
       {
         day: 6, date: "2026-12-12", label: "Sab 12 Dic",
-        img1: "candy-bacon.webp", emoji1: "🍔", name1: "Candy Bacon 1995",
-        img2: "popcorn.webp", emoji2: "🍿", name2: "Pop Corn di Pollo",
+        img1: "candy_bacon_1955_2jpg_3022828.webp", emoji1: "🍔", name1: "Candy Bacon 1995",
+        img2: "Pop_corn_di_pollo_1620279.webp", emoji2: "🍿", name2: "Pop Corn di Pollo",
         title: "Sabato Night Smash",
         desc: "Doppio smash con iceberg, pomodoro, cheddar, bacon candy e salsa 1955 + pop corn di pollo.",
         oldPrice: "16,50 €", price: "12,90 €"
       },
       {
         day: 7, date: "2026-12-13", label: "Dom 13 Dic",
-        img1: "cheesecake.webp", emoji1: "🍰", name1: "Cheesecake Frutti Bosco",
-        img2: "brownie.webp", emoji2: "🍫", name2: "o Tiramisù / Brownie",
+        img1: "2__1__3187939.webp", emoji1: "🍰", name1: "Cheesecake Frutti Bosco",
+        img2: "5_2494424.webp", emoji2: "🍫", name2: "o Tiramisù / Brownie",
         title: "Dolce delle Feste Promo",
         desc: "Un dolce a scelta tra Cheesecake ai frutti di bosco, Tiramisù o Brownie al caramello salato.",
         oldPrice: "6,00 €", price: "4,00 €"
       },
       {
         day: 8, date: "2026-12-14", label: "Lun 14 Dic",
-        img1: "crazy-chicken.webp", emoji1: "🐔", name1: "Crazy Chicken",
-        img2: "sprite.webp", emoji2: "🥤", name2: "Bibita 33cl",
+        img1: "CRAZY_chicken_pettodipollocbt_panata_ai_cereali_bassatemperatura__mayolime_e_pepe_rosa__insalatina_croccantie__pomodorosottolio2_3256365.webp", emoji1: "🐔", name1: "Crazy Chicken",
+        img2: "Sprite_Lattina_330_ml_3178624.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Crispy Chicken Combo",
         desc: "Petto di pollo CBT panato ai cereali, mayo lime e pepe rosa, insalatina e pomodoro sott'olio + bibita.",
         oldPrice: "13,00 €", price: "9,90 €"
       },
       {
         day: 9, date: "2026-12-15", label: "Mar 15 Dic",
-        img1: "popcorn.webp", emoji1: "🍿", name1: "Pop Corn di Pollo",
-        img2: "stick.webp", emoji2: "🍠", name2: "Patate Dolci M",
+        img1: "Pop_corn_di_pollo_1620279.webp", emoji1: "🍿", name1: "Pop Corn di Pollo",
+        img2: "1_2_2343600 2.webp", emoji2: "🍠", name2: "Patate Dolci M",
         title: "Box Sfizi Croccanti",
         desc: "Pop corn di pollo dorati + patate dolci formato M da gustare o condividere.",
         oldPrice: "10,50 €", price: "7,90 €"
       },
       {
         day: 10, date: "2026-12-16", label: "Mer 16 Dic",
-        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic M",
-        img2: "stick.webp", emoji2: "🍟", name2: "Patate Stick M",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "American Classic M",
+        img2: "1_2_2343600 2.webp", emoji2: "🍟", name2: "Patate Stick M",
         title: "Midweek Smash Menù",
         desc: "Smash burger, bacon, cheddar e salsa 1955 + patatine stick formato M.",
         oldPrice: "10,50 €", price: "8,50 €"
       },
       {
         day: 11, date: "2026-12-17", label: "Gio 17 Dic",
-        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
-        img2: "tennents.webp", emoji2: "🍺", name2: "Tennent's",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "Crazy Bacon Jam",
+        img2: "Tennent_s_1738489.webp", emoji2: "🍺", name2: "Tennent's",
         title: "Strong Smash Night",
         desc: "Doppio smash, marmellata di bacon, cheddar, edamer e salsa Crazy Smash + birra Tennent's.",
         oldPrice: "14,50 €", price: "11,50 €"
       },
       {
         day: 12, date: "2026-12-18", label: "Ven 18 Dic",
-        img1: "classic-l.webp", emoji1: "🍔", name1: "American Classic XL",
-        img2: "cocacola-zero.webp", emoji2: "🥤", name2: "Bibita 33cl",
+        img1: "candy_bacon_1955_2jpg_3022828.webp", emoji1: "🍔", name1: "American Classic XL",
+        img2: "Coca_Cola_Zero_Lattina_330_ml_8507369.webp", emoji2: "🥤", name2: "Bibita 33cl",
         title: "Triple Smash Challenge",
         desc: "Triple smash burger, bacon, cheddar e salsa 1955 + bibita 33cl a scelta.",
         oldPrice: "14,50 €", price: "11,50 €"
       },
       {
         day: 13, date: "2026-12-19", label: "Sab 19 Dic",
-        img1: "classic-l.webp", emoji1: "🍔", name1: "2x American Classic L",
-        img2: "cocacola.webp", emoji2: "🥤", name2: "2x Bibite 33cl",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "2x American Classic L",
+        img2: "Coca_Cola_Lattina_330_ml_3383709.webp", emoji2: "🥤", name2: "2x Bibite 33cl",
         title: "Speciale Coppia Feste",
         desc: "Due Double Smash Classic L + due bibite in lattina da 33cl a scelta.",
         oldPrice: "24,00 €", price: "18,90 €"
       },
       {
         day: 14, date: "2026-12-20", label: "Dom 20 Dic",
-        img1: "bacon-jam.webp", emoji1: "🍔", name1: "Bun a Scelta",
-        img2: "tiramisu.webp", emoji2: "🍰", name2: "Dolce a Scelta",
+        img1: "Crazy_bacon_jam_2_7964750.webp", emoji1: "🍔", name1: "Bun a Scelta",
+        img2: "4_3271528.webp", emoji2: "🍰", name2: "Dolce a Scelta",
         title: "Menù Goloso Domenica",
         desc: "Un Bun a scelta (Bacon Jam, Candy Bacon o Crazy Chicken) + un dolce a scelta.",
         oldPrice: "16,00 €", price: "12,90 €"
       },
       {
         day: 15, date: "2026-12-21", label: "Lun 21 Dic",
-        img1: "pulled-pork.webp", emoji1: "🍔", name1: "Classic XL + Pulled Pork",
-        img2: "brownie.webp", emoji2: "🍫", name2: "Brownie Caramello",
+        img1: "3_4_2468132.webp", emoji1: "🍔", name1: "Classic XL + Pulled Pork",
+        img2: "5_2494424.webp", emoji2: "🍫", name2: "Brownie Caramello",
         title: "Gran Finale Natalizio",
         desc: "American Classic Smash XL + Patate Pulled Pork + Brownie al caramello salato.",
         oldPrice: "24,50 €", price: "18,90 €"
