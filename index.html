@@ -6,113 +6,152 @@
   <title>Crazy Smash — Calendario Feste (7 - 21 Dicembre)</title>
   <style>
     :root {
-      --bg-top: #7f1116;
-      --bg-bottom: #3b0609;
-      --card: #fff8eb;
-      --card-locked: #5a0b0e;
-      --red: #c81d25;
-      --gold: #f6bd2c;
+      --bg-top: #9e1916;
+      --bg-mid: #74100e;
+      --bg-bottom: #3e0605;
+      --card: #fffaf0;
+      --card-locked: #5c0c0a;
+      --red: #b81d19;
+      --red-dark: #87120f;
+      --gold: #f5d388;
+      --gold-strong: #ffca4b;
       --green: #1b6b3a;
-      --ink: #1e1414;
-      --muted: #6b5353;
+      --ink: #221212;
+      --muted: #6b504e;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 22px 16px 48px;
+      padding: 20px 14px 56px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 10%, rgba(246, 189, 44, 0.22), transparent 40%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+        radial-gradient(circle at 50% 0%, rgba(255, 202, 75, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.08), transparent 30%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       color: #ffffff;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Effetto neve delicato natalizio */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 140px 90px, rgba(255,255,255,0.35), transparent),
+        radial-gradient(3px 3px at 260px 160px, rgba(255,255,255,0.28), transparent),
+        radial-gradient(2px 2px at 340px 60px, rgba(255,255,255,0.4), transparent);
+      background-size: 380px 240px;
+      animation: snowfall 16s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowfall {
+      from { background-position: 0 0; }
+      to { background-position: 0 240px; }
     }
 
     .wrap {
-      max-width: 540px;
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
       margin: 0 auto;
     }
 
+    /* HERO HEADER */
     .hero {
       text-align: center;
-      padding: 20px 16px;
-      border-radius: 24px;
-      background: rgba(255, 248, 235, 0.10);
-      border: 2px solid rgba(246, 189, 44, 0.55);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      margin-bottom: 20px;
+      padding: 22px 16px 20px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(255, 250, 240, 0.12), rgba(62, 6, 5, 0.45));
+      border: 1.5px solid rgba(245, 211, 136, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      margin-bottom: 22px;
     }
 
-    .logo-box {
-      margin: 0 auto 10px;
-      max-width: 170px;
+    .logo-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 12px;
     }
 
-    .logo-box img {
-      max-width: 100%;
-      max-height: 110px;
-      width: auto;
+    .logo-img {
+      width: 185px;
+      max-width: 72vw;
       height: auto;
-      border-radius: 16px;
+      border-radius: 22px;
       display: block;
       margin: 0 auto;
+      border: 2px solid rgba(245, 211, 136, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
     }
 
     .festive-tag {
       display: inline-block;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--gold-strong));
       color: var(--ink);
       font-size: 11px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 5px 12px;
+      letter-spacing: 1.3px;
+      padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     h1 {
-      margin: 4px 0 6px;
-      font-size: 30px;
-      line-height: 1.08;
+      margin: 2px 0 6px;
+      font-size: 33px;
+      line-height: 1.04;
       text-transform: uppercase;
       font-weight: 900;
+      letter-spacing: 0.8px;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    h1 span {
-      color: var(--gold);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
     }
 
     .lead {
       margin: 0 auto;
-      max-width: 410px;
-      font-size: 14px;
-      line-height: 1.45;
-      color: #ffe8d6;
+      max-width: 430px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #fff3dc;
     }
 
     .status-bar {
       margin-top: 14px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: var(--gold);
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: var(--gold-strong);
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
 
+    .hero-motto {
+      margin-top: 13px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* GRIGLIA CASELLE */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 520px) {
       .grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 14px;
@@ -120,14 +159,14 @@
     }
 
     .tile {
-      border-radius: 18px;
-      padding: 14px 12px;
-      min-height: 162px;
+      border-radius: 20px;
+      padding: 13px 11px;
+      min-height: 196px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
     .tile.unlocked {
@@ -135,22 +174,23 @@
       color: var(--ink);
       border: 2px solid var(--gold);
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
     }
 
     .tile.unlocked:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
     }
 
     .tile.today {
-      box-shadow: 0 0 0 4px rgba(246, 189, 44, 0.45), 0 12px 26px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 0 0 4px rgba(255, 202, 75, 0.55), 0 14px 28px rgba(0, 0, 0, 0.42);
     }
 
     .tile.locked {
       background: var(--card-locked);
-      color: #f3c6c6;
-      border: 1px dashed rgba(246, 189, 44, 0.35);
-      opacity: 0.85;
+      color: #f6e2de;
+      border: 1.5px dashed rgba(245, 211, 136, 0.35);
+      opacity: 0.92;
       cursor: not-allowed;
     }
 
@@ -158,11 +198,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .day-num {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--red);
       line-height: 1;
@@ -170,21 +210,21 @@
 
     .tile.locked .day-num {
       color: var(--gold);
-      opacity: 0.7;
+      opacity: 0.85;
     }
 
     .date-tag {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       padding: 3px 7px;
       border-radius: 8px;
-      background: rgba(200, 29, 37, 0.12);
+      background: rgba(184, 29, 25, 0.11);
       color: var(--ink);
     }
 
     .tile.locked .date-tag {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f3c6c6;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff3dc;
     }
 
     .today-pill {
@@ -193,29 +233,47 @@
       text-transform: uppercase;
       background: var(--green);
       color: #ffffff;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
     }
 
     .tile-body {
-      margin: 12px 0 8px;
+      margin: 10px 0 8px;
     }
 
     .closed-cta {
-      font-size: 13px;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .gift-icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .closed-text {
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .locked-msg {
       font-size: 12px;
-      color: #f5d3d3;
-      line-height: 1.35;
+      color: #fff3dc;
+      line-height: 1.4;
+      padding: 8px 0;
     }
 
     .reveal {
       display: none;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .tile.open .reveal {
@@ -226,79 +284,254 @@
       display: none;
     }
 
-    .promo-title {
-      font-size: 13.5px;
+    /* BOX COMBO STILE FAST FOOD (Prodotto 1 + Prodotto 2) */
+    .combo-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #fff1da;
+      border: 1px solid rgba(184, 29, 25, 0.18);
+      border-radius: 12px;
+      padding: 7px 6px;
+      margin-bottom: 7px;
+      text-align: center;
+    }
+
+    .combo-item {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .combo-emoji {
+      font-size: 22px;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .combo-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .combo-plus {
+      font-size: 15px;
       font-weight: 900;
       color: var(--red);
-      margin: 0 0 4px;
-      line-height: 1.25;
+      background: #ffffff;
+      width: 22px;
+      height: 22px;
+      line-height: 21px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .promo-title {
+      font-size: 12.8px;
+      font-weight: 900;
+      color: var(--red-dark);
+      margin: 0 0 3px;
+      line-height: 1.22;
     }
 
     .promo-desc {
-      font-size: 11.5px;
+      font-size: 10.8px;
       color: var(--muted);
       margin: 0 0 8px;
-      line-height: 1.35;
+      line-height: 1.3;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .old-price {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c7270;
+      text-decoration: line-through;
     }
 
     .price-tag {
       display: inline-block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #ffffff;
-      background: var(--red);
-      padding: 3px 9px;
+      background: linear-gradient(90deg, var(--red), var(--red-dark));
+      padding: 3px 10px;
       border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(184, 29, 25, 0.28);
     }
 
     .tile-foot {
-      font-size: 11px;
-      font-weight: 700;
-      padding-top: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding-top: 6px;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
       color: var(--muted);
     }
 
     .tile.locked .tile-foot {
-      border-top-color: rgba(255, 255, 255, 0.1);
-      color: #e4b5b5;
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
+  <div class="snow"></div>
   <div class="wrap">
     <header class="hero">
-      <div class="logo-box">
-        <img src="logo.png" alt="Logo Crazy Smash" onerror="this.style.display='none'" />
+      <div class="logo-wrap">
+        <img src="logo.jpg" alt="Crazy Smash — pazzi per il burger" class="logo-img" onerror="this.style.display='none'" />
       </div>
       <div class="festive-tag">🎄 Speciale Feste • 7 – 21 Dicembre</div>
-      <h1>Crazy <span>Smash</span></h1>
+      <h1>CRAZY SMASH</h1>
       <p class="lead">
-        Ogni giorno dal <strong>7 al 21 dicembre</strong> si apre una casella delle feste. I giorni futuri restano chiusi fino al giorno giusto!
+        Ogni giorno dal <strong>7 al 21 dicembre</strong> si sblocca una promo esclusiva al tavolo. Tocca la casella del giorno e mostrala in cassa!
       </p>
       <div class="status-bar" id="statusBar">Caricamento calendario...</div>
+      <div class="hero-motto">🍔 Pazzi per il burger 🍔</div>
     </header>
 
     <main class="grid" id="calendarGrid"></main>
   </div>
 
   <script>
+    // =========================================================================
+    // TRUE  = Tutte le caselle già sbloccate (PERFETTO PER LA PRESENTAZIONE DI DOMANI)
+    // FALSE = Sblocco automatico giorno per giorno dal 7 al 21 dicembre 2026
+    // =========================================================================
+    const PREVIEW_MODE = true;
+
     const OFFERS = [
-      { day: 1,  date: "2026-12-07", label: "Lun 7 Dic", title: "Crazy Christmas Start", desc: "Si parte con il botto: offerta smash dedicata del giorno.", price: "Promo Giorno" },
-      { day: 2,  date: "2026-12-08", label: "Mar 8 Dic", title: "Immacolata Crunch", desc: "Sfizi caldi e patate speciali per l'8 dicembre.", price: "Speciale" },
-      { day: 3,  date: "2026-12-09", label: "Mer 9 Dic", title: "Cheddar Melt Day", desc: "Colata di cheddar e smash rovente sulla piastra.", price: "Promo Giorno" },
-      { day: 4,  date: "2026-12-10", label: "Gio 10 Dic", title: "Crispy Chicken Xmas", desc: "Pollo croccante dorato con salsa delle feste.", price: "Promo Giorno" },
-      { day: 5,  date: "2026-12-11", label: "Ven 11 Dic", title: "Friday Smash Box", desc: "Panino + sfizio croccante per iniziare il weekend.", price: "Combo" },
-      { day: 6,  date: "2026-12-12", label: "Sab 12 Dic", title: "Double Festive Smash", desc: "Doppio smash per il sabato sera delle feste.", price: "Sabato Hit" },
-      { day: 7,  date: "2026-12-13", label: "Dom 13 Dic", title: "Dolce delle Feste", desc: "Chiusura golosa con dolce in promozione dedicata.", price: "Dolce Promo" },
-      { day: 8,  date: "2026-12-14", label: "Lun 14 Dic", title: "Monday Smash Hit", desc: "Nuova settimana, nuova offerta Crazy Smash.", price: "Promo Giorno" },
-      { day: 9,  date: "2026-12-15", label: "Mar 15 Dic", title: "Nuggets & Sfizi Party", desc: "Sfizi da condividere o aggiungere al tuo ordine.", price: "Sfizio Day" },
-      { day: 10, date: "2026-12-16", label: "Mer 16 Dic", title: "Midweek Xmas Combo", desc: "Combo dedicata per metà settimana.", price: "Combo" },
-      { day: 11, date: "2026-12-17", label: "Gio 17 Dic", title: "Bacon & Glaze Special", desc: "Gusto deciso e crosta caramellata per le feste.", price: "Promo Giorno" },
-      { day: 12, date: "2026-12-18", label: "Ven 18 Dic", title: "Vigilia Weekend", desc: "L'offerta del venerdì prima del weekend natalizio.", price: "Promo Giorno" },
-      { day: 13, date: "2026-12-19", label: "Sab 19 Dic", title: "Xmas Double Night", desc: "Sabato sera con doppio smash super goloso.", price: "Sabato Hit" },
-      { day: 14, date: "2026-12-20", label: "Dom 20 Dic", title: "Sunday Feast Xmas", desc: "Speciale domenica in compagnia con Crazy Smash.", price: "Special Box" },
-      { day: 15, date: "2026-12-21", label: "Lun 21 Dic", title: "Gran Finale delle Feste", desc: "Ultima casella del calendario con sorpresa finale!", price: "Gran Finale" }
+      {
+        day: 1, date: "2026-12-07", label: "Lun 7 Dic",
+        item1Emoji: "🍔", item1Name: "Classic Smash M",
+        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        title: "Menù Start delle Feste",
+        desc: "Smash burger, bacon, cheddar, salsa 1955 + bibita lattina a scelta.",
+        oldPrice: "10,00 €", price: "8,00 €"
+      },
+      {
+        day: 2, date: "2026-12-08", label: "Mar 8 Dic",
+        item1Emoji: "🍟", item1Name: "Patate Pulled Pork",
+        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        title: "Speciale Immacolata",
+        desc: "Patate con pulled pork, cheddar, mayo Crazy Smash + lattina 33cl.",
+        oldPrice: "9,50 €", price: "7,50 €"
+      },
+      {
+        day: 3, date: "2026-12-09", label: "Mer 9 Dic",
+        item1Emoji: "🍗", item1Name: "Stripes di Pollo",
+        item2Emoji: "🍟", item2Name: "Patate Stick M",
+        title: "Combo Crispy & Stick",
+        desc: "Stripes di pollo croccante con salsa Japan America + patate stick M.",
+        oldPrice: "13,00 €", price: "9,90 €"
+      },
+      {
+        day: 4, date: "2026-12-10", label: "Gio 10 Dic",
+        item1Emoji: "🍔", item1Name: "Crazy Bacon Jam",
+        item2Emoji: "🍠", item2Name: "Patate Dolci M",
+        title: "Bacon Jam Crunch Box",
+        desc: "Doppio smash, marmellata di bacon, cheddar, edamer + patate dolci M.",
+        oldPrice: "15,00 €", price: "11,90 €"
+      },
+      {
+        day: 5, date: "2026-12-11", label: "Ven 11 Dic",
+        item1Emoji: "🍔", item1Name: "Classic Smash L",
+        item2Emoji: "🍺", item2Name: "Heineken",
+        title: "Friday Burger & Beer",
+        desc: "Double smash burger, bacon, cheddar, salsa 1955 + birra Heineken.",
+        oldPrice: "12,50 €", price: "9,90 €"
+      },
+      {
+        day: 6, date: "2026-12-12", label: "Sab 12 Dic",
+        item1Emoji: "🍔", item1Name: "Candy Bacon 1995",
+        item2Emoji: "🍿", item2Name: "Pop Corn Pollo",
+        title: "Sabato Night Smash",
+        desc: "Doppio smash con bacon candy + pop corn di pollo croccanti.",
+        oldPrice: "16,50 €", price: "12,90 €"
+      },
+      {
+        day: 7, date: "2026-12-13", label: "Dom 13 Dic",
+        item1Emoji: "🍰", item1Name: "Cheesecake / Tiramisù",
+        item2Emoji: "🍫", item2Name: "o Brownie",
+        title: "Dolce delle Feste Promo",
+        desc: "Cheesecake frutti di bosco, Tiramisù o Brownie caramello salato.",
+        oldPrice: "6,00 €", price: "4,00 €"
+      },
+      {
+        day: 8, date: "2026-12-14", label: "Lun 14 Dic",
+        item1Emoji: "🐔", item1Name: "Crazy Chicken",
+        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        title: "Crispy Chicken Combo",
+        desc: "Petto di pollo CBT ai cereali, mayo lime e pepe rosa + bibita 33cl.",
+        oldPrice: "13,00 €", price: "9,90 €"
+      },
+      {
+        day: 9, date: "2026-12-15", label: "Mar 15 Dic",
+        item1Emoji: "🍿", item1Name: "Pop Corn di Pollo",
+        item2Emoji: "🍠", item2Name: "Patate Dolci M",
+        title: "Box Sfizi Croccanti",
+        desc: "Pop corn di pollo dorati + patate dolci M da gustare o condividere.",
+        oldPrice: "10,50 €", price: "7,90 €"
+      },
+      {
+        day: 10, date: "2026-12-16", label: "Mer 16 Dic",
+        item1Emoji: "🍔", item1Name: "Classic Smash M",
+        item2Emoji: "🍟", item2Name: "Patate Stick M",
+        title: "Midweek Smash Menù",
+        desc: "Smash burger, bacon, cheddar, salsa 1955 + patatine stick M.",
+        oldPrice: "10,50 €", price: "8,50 €"
+      },
+      {
+        day: 11, date: "2026-12-17", label: "Gio 17 Dic",
+        item1Emoji: "🍔", item1Name: "Crazy Bacon Jam",
+        item2Emoji: "🍺", item2Name: "Tennent's",
+        title: "Strong Smash Night",
+        desc: "Doppio smash con marmellata di bacon + birra Tennent's ghiacciata.",
+        oldPrice: "14,50 €", price: "11,50 €"
+      },
+      {
+        day: 12, date: "2026-12-18", label: "Ven 18 Dic",
+        item1Emoji: "🍔", item1Name: "Classic Smash XL",
+        item2Emoji: "🥤", item2Name: "Bibita 33cl",
+        title: "Triple Smash Challenge",
+        desc: "Triple smash burger, bacon, cheddar, salsa 1955 + bibita 33cl.",
+        oldPrice: "14,50 €", price: "11,50 €"
+      },
+      {
+        day: 13, date: "2026-12-19", label: "Sab 19 Dic",
+        item1Emoji: "🍔🍔", item1Name: "2x Classic Smash L",
+        item2Emoji: "🥤🥤", item2Name: "2x Bibite 33cl",
+        title: "Speciale Coppia Feste",
+        desc: "Due Double Smash Classic L + due bibite lattina 33cl a scelta.",
+        oldPrice: "24,00 €", price: "18,90 €"
+      },
+      {
+        day: 14, date: "2026-12-20", label: "Dom 20 Dic",
+        item1Emoji: "🍔", item1Name: "Bun a Scelta",
+        item2Emoji: "🍰", item2Name: "Dolce a Scelta",
+        title: "Menù Goloso Domenica",
+        desc: "1 Bun (Bacon Jam, Candy Bacon o Chicken) + 1 dolce del giorno.",
+        oldPrice: "16,00 €", price: "12,90 €"
+      },
+      {
+        day: 15, date: "2026-12-21", label: "Lun 21 Dic",
+        item1Emoji: "🍔", item1Name: "Classic XL + Pulled",
+        item2Emoji: "🍫", item2Name: "Brownie Salato",
+        title: "Gran Finale Natalizio",
+        desc: "Classic Smash XL + Patate Pulled Pork + Brownie al caramello salato.",
+        oldPrice: "24,50 €", price: "18,90 €"
+      }
     ];
 
     function getTodayISO() {
@@ -315,18 +548,20 @@
       const todayISO = getTodayISO();
       grid.innerHTML = "";
 
-      if (todayISO < "2026-12-07") {
-        statusBar.textContent = "🎄 Il calendario apre lunedì 7 dicembre: le caselle si sbloccheranno giorno per giorno.";
+      if (PREVIEW_MODE) {
+        statusBar.textContent = "👀 Anteprima presentazione: tocca qualsiasi casella per scoprire le combo!";
+      } else if (todayISO < "2026-12-07") {
+        statusBar.textContent = "🎄 Il calendario apre lunedì 7 dicembre: ogni giorno si sbloccherà una casella!";
       } else {
         const current = OFFERS.find(o => o.date === todayISO);
         statusBar.textContent = current
-          ? `🎄 Oggi è ${current.label}: tocca la casella #${String(current.day).padStart(2, "0")} per scoprire l'offerta!`
+          ? `🎄 Oggi è ${current.label}: tocca la casella #${String(current.day).padStart(2, "0")} per aprire l'offerta!`
           : "🎄 Tocca le caselle sbloccate per scoprire le offerte disponibili.";
       }
 
       OFFERS.forEach(item => {
-        const isToday = item.date === todayISO;
-        const isUnlocked = item.date <= todayISO;
+        const isToday = !PREVIEW_MODE && item.date === todayISO;
+        const isUnlocked = PREVIEW_MODE || item.date <= todayISO;
 
         const card = document.createElement("div");
         card.className = "tile " + (isUnlocked ? "unlocked" : "locked") + (isToday ? " today" : "");
@@ -341,20 +576,37 @@
               ${
                 isUnlocked
                   ? `
-                    <div class="closed-cta">🎁 Tocca per aprire</div>
+                    <div class="closed-cta">
+                      <span class="gift-icon">🎁</span>
+                      <span class="closed-text">Tocca per aprire la promo</span>
+                    </div>
                     <div class="reveal">
+                      <div class="combo-visual">
+                        <div class="combo-item">
+                          <span class="combo-emoji">${item.item1Emoji}</span>
+                          <span class="combo-label">${item.item1Name}</span>
+                        </div>
+                        <span class="combo-plus">+</span>
+                        <div class="combo-item">
+                          <span class="combo-emoji">${item.item2Emoji}</span>
+                          <span class="combo-label">${item.item2Name}</span>
+                        </div>
+                      </div>
                       <p class="promo-title">${item.title}</p>
                       <p class="promo-desc">${item.desc}</p>
-                      <span class="price-tag">${item.price}</span>
+                      <div class="price-row">
+                        <span class="old-price">${item.oldPrice}</span>
+                        <span class="price-tag">${item.price}</span>
+                      </div>
                     </div>
                   `
                   : `
-                    <div class="locked-msg">🔒 Si apre il <strong>${item.label}</strong></div>
+                    <div class="locked-msg">🔒 Si sblocca il<br><strong>${item.label}</strong></div>
                   `
               }
             </div>
           </div>
-          <div class="tile-foot">${isUnlocked ? "Crazy Smash" : "Bloccata fino al giorno"}</div>
+          <div class="tile-foot">${isUnlocked ? "Mostra al tavolo / cassa" : "Bloccata fino al giorno"}</div>
         `;
 
         if (isUnlocked) {
